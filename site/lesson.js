@@ -281,7 +281,7 @@ NullpunktData.load({ lessons: [new URLSearchParams(location.search).get('lesson'
             const t = el('table', 'np-table');
             t.innerHTML = '<thead><tr>' + nd.head.map(c => '<th>' + h(c[lang]) + '</th>').join('') + '</tr></thead><tbody>' +
                 nd.rows.map(r => '<tr>' + r.map(c => '<td>' + (c.code ? '<code dir="ltr">' + esc(c.code) + '</code>' : h(c[lang])) + '</td>').join('') + '</tr>').join('') + '</tbody>';
-            return t;
+            return tableScroll(t);
         }
         if (nd.type === 'myth') {
             const a = el('aside', 'np-myth');
@@ -685,12 +685,21 @@ NullpunktData.load({ lessons: [new URLSearchParams(location.search).get('lesson'
                 else if (b.type === 'B.choice') answer = h(it.options.find(o => o.correct).text[lang]);
                 else if (b.type === 'B.trace') { const t = traceOf(it.code, it.vars); answer = t ? '<div class="np-trace-scroll">' + traceTable(t, it.vars).outerHTML + '</div>' : ''; }
                 else answer = '<details><summary>' + esc(U.solution) + '</summary>' + staticHtml(it.solution, 'np-code-pre') + '</details>';
-                rows += '<tr><td>' + (i === 0 ? esc(bandLetter[b.id]) : '') + '</td><td>' + (i + 1) + '</td><td>' + answer + '</td><td>' + h(it.why[lang]) + '</td></tr>';
+                rows += '<tr><td data-label="' + esc(U.exercise) + '">' + (i === 0 ? esc(bandLetter[b.id]) : '') + '</td><td data-label="' + esc(U.question) + '">' + (i + 1) +
+                    '</td><td data-label="' + esc(U.answer) + '">' + answer + '</td><td data-label="' + esc(U.why) + '">' + h(it.why[lang]) + '</td></tr>';
             }));
             t.innerHTML = '<thead><tr><th>' + esc(U.exercise) + '</th><th>' + esc(U.question) + '</th><th>' + esc(U.answer) + '</th><th>' + esc(U.why) + '</th></tr></thead><tbody>' + rows + '</tbody>';
-            return [t];
+            return [tableScroll(t)];
         }
         return [];
+    }
+
+    // A table wider than the column (a trace table in the key, long code) scrolls inside its own box; it never makes
+    // the page wider than the screen, which on a phone would widen the layout viewport and break the header fit.
+    function tableScroll(t) {
+        const d = el('div', 'np-table-scroll');
+        d.appendChild(t);
+        return d;
     }
 
     // ---------- page ----------

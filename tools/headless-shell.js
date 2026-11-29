@@ -3,7 +3,8 @@
  * Sweep the site shell in headless Chrome from file://: the home page and a lesson, in every language, at widths from
  * 1600 to 320 px, at the top and in the middle of the page. At each stop it runs NullpunktChrome.checks() (the
  * navigation chrome v2 self-checks plus the rail's) and fails on any ✗ or page error. Then it uses the drawer and the
- * search as a reader would: opens the menu at a narrow width, searches "printf" and follows the first result.
+ * search as a reader would: opens the menu at a narrow width, searches "printf" and follows the first result. Last,
+ * it opens every written unit at 390 and 320 px and fails if the page is wider than the screen.
  *
  *   node tools/headless-shell.js [--shots <dir>]   (--shots: README screenshots, 1280 × 800, one per language)
  * Needs google-chrome (or CHROME=path) and Node 22+.
@@ -114,6 +115,23 @@ const getJson = u => new Promise((res, rej) => http.get(u, r => { let s = ''; r.
         if (errors.length) { failed++; console.log('FAIL ' + name + ' ' + lang + ' page errors: ' + errors.join(' | ')); }
         else console.log('ok   ' + name + ' ' + lang + ' — ' + WIDTHS.length * 2 + ' stops, drawer, logo card, search → ' + String(sr).slice(3));
     }
+
+    // every written unit at phone widths: nothing may make the page wider than the screen. On a phone that widens the
+    // layout viewport, and the header fit and the dot-nav then measure a screen that is not there (0.4.0: the key's
+    // trace tables and the terms list in chapter 2).
+    await size(390); await go('lesson.html?lesson=C.L01&lang=en'); await sleep(200);
+    const units = JSON.parse(await ev(`JSON.stringify(NullpunktData.index(window.Nullpunkt).lessonList.filter(L => L.written).map(L => L.id))`));
+    let wide = 0;
+    for (const id of units) for (const lang of LANGS) for (const w of [390, 320]) {
+        await size(w); await go('lesson.html?lesson=' + id + '&lang=' + lang); await sleep(120);
+        const r = await ev(`(function () {
+            const vw = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;
+            return sw <= vw + 1 ? 'ok' : 'page is ' + sw + ' px wide on a ' + vw + ' px screen';
+        })()`);
+        runs++;
+        if (r !== 'ok') { failed++; wide++; console.log('FAIL ' + id + ' ' + lang + ' @' + w + ': ' + r); }
+    }
+    console.log((wide ? 'FAIL' : 'ok  ') + ' width — ' + units.length + ' units × ' + LANGS.length + ' languages at 390 and 320 px');
 
     if (shots) {
         fs.mkdirSync(shots, { recursive: true });

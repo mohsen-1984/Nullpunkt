@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mohsen-1984/Nullpunkt/releases/tag/v0.4.0"><img src="https://img.shields.io/badge/version-0.4.0-3B5BDB" alt="Version 0.4.0"></a>
+  <a href="https://github.com/mohsen-1984/Nullpunkt/releases/tag/v0.4.1"><img src="https://img.shields.io/badge/version-0.4.1-3B5BDB" alt="Version 0.4.1"></a>
   <a href="https://github.com/mohsen-1984/Nullpunkt/actions/workflows/ci.yml"><img src="https://github.com/mohsen-1984/Nullpunkt/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/C-ISO%20C17-555" alt="ISO C17">
   <img src="https://img.shields.io/badge/content-CC%20BY--SA%204.0-237032" alt="Content: CC BY-SA 4.0">
@@ -76,7 +76,7 @@
 
 - **Online:** [mohsen-1984.github.io/Nullpunkt](https://mohsen-1984.github.io/Nullpunkt/).
 - **Offline:** download the repository (Code → Download ZIP), unpack it and open `index.html`. Everything except the fonts is in the folder; without a network the page falls back to your system fonts.
-- **Release notes:** [`CHANGELOG.md`](CHANGELOG.md) · [releases](https://github.com/mohsen-1984/Nullpunkt/releases/tag/v0.4.0). Open work: [`TODO.md`](TODO.md).
+- **Release notes:** [`CHANGELOG.md`](CHANGELOG.md) · [releases](https://github.com/mohsen-1984/Nullpunkt/releases/tag/v0.4.1). Open work: [`TODO.md`](TODO.md).
 
 ## Repository
 
