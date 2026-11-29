@@ -6,6 +6,21 @@ version may change the data format. Dates are those of the release tags. The sin
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-11-29
+
+A fix for phones: some lessons were wider than the screen.
+
+### Fixed
+
+- On a phone, some lessons (most of chapter 2, lesson 13 in Persian, and others) were wider than the screen. The
+  browser then widened the whole page, so the header kept buttons it should have moved into the menu (the GitHub
+  button), and the dot navigation beside the text came on although there was no room for it. The causes: the answer
+  key's trace tables, the terms list, which kept each term on one line, and Persian inline code in table cells.
+- On a phone, the answer key is now a list of cards, one per question; tables scroll inside their own box; the terms
+  list has one column; the lines of an *Order the lines* exercise scroll instead of pushing out the buttons at 320 px.
+- `tools/headless-shell.js` now opens every written unit in every language at 390 and 320 px and fails if the page
+  is wider than the screen.
+
 ## [0.4.0] — 2026-11-26
 
 Chapter 4 — Decisions: programs that compare, choose between ways with `if`, `else` and `switch`, and now reject
