@@ -12,17 +12,30 @@
     function U() { return g.NullpunktUI[lang].site; }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function svg(name) { return g.NullpunktChrome ? g.NullpunktChrome.svg(name) : ''; }
-    /** the engine over the whole course: the page holds only its own lesson, so the first search loads every written
-     *  lesson (lib/Data.js) and builds the index; until then it returns null and run() says it is loading */
+    /** the engine over the whole course: the page holds only its own lesson, so the first search loads the search
+     *  documents of the page language, written ahead by tools/gen-expect.js (data/generated/search-<lang>.js); if
+     *  that file cannot be loaded, it loads every written lesson instead (lib/Data.js) and builds them here. Until
+     *  then it returns null, and run() says it is loading. */
     var pending = null;
     function getEngine() {
         if (engine) return engine;
-        if (!pending) pending = g.NullpunktData.loadAll().then(function () {
+        if (!pending) pending = loadDocs().then(function (docs) {
             var ix = g.NullpunktData.index(g.Nullpunkt);
-            engine = { ix: ix, s: g.NullpunktSearchEngine.build(ix, lang) };
+            engine = { ix: ix, s: docs ? g.NullpunktSearchEngine.engine(docs) : g.NullpunktSearchEngine.build(ix, lang) };
             if (dlg && dlg.open) run();
         });
         return null;
+    }
+    function loadDocs() {
+        var have = function () { return g.Nullpunkt.searchDocs && g.Nullpunkt.searchDocs[lang]; };
+        if (have()) return Promise.resolve(have());
+        return new Promise(function (resolve) {
+            var s = document.createElement('script');
+            s.src = 'data/generated/search-' + lang + '.js';
+            s.onload = function () { resolve(have() || null); };
+            s.onerror = function () { resolve(null); };
+            document.head.appendChild(s);
+        }).then(function (docs) { return docs || g.NullpunktData.loadAll().then(function () { return null; }); });
     }
 
     function build() {
@@ -85,7 +98,7 @@
             var where = d.kind === 'term' ? u.searchGlossary + (L ? ' · ' + g.NullpunktUI[lang].lesson + ' ' + L.label : '')
                 : d.kind === 'planned' ? g.NullpunktUI[lang].lesson + ' ' + L.label + ' · ' + u.searchPlanned
                 : g.NullpunktUI[lang].lesson + ' ' + L.label + (d.section ? ' · ' + d.section : '');
-            var icon = d.kind === 'term' ? 'book-a' : d.kind === 'planned' ? 'circle-dashed' : d.block ? ((e.ix.reg.blocks[d.block] || {}).icon || sectionIcon(e.ix, d) || 'book-open') : 'book-open';
+            var icon = d.kind === 'term' ? 'book-a' : d.kind === 'planned' ? 'circle-dashed' : d.block ? ((e.ix.reg.blocks[d.block] || {}).icon || d.icon || sectionIcon(e.ix, d) || 'book-open') : 'book-open';
             var snip = r.snippet.map(function (p) { return p.hit ? '<mark>' + esc(p.text) + '</mark>' : esc(p.text); }).join('');
             li.innerHTML = '<a role="option" id="ncSr' + i + '" class="np-sr' + (d.kind === 'planned' ? ' is-planned' : '') + '" href="' + esc(href(d, q)) + '">' +
                 '<span class="np-sr-ic">' + svg(icon) + '</span><span class="np-sr-body"><span class="np-sr-where">' + esc(where) + '</span>' +

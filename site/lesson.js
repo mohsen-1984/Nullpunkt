@@ -66,18 +66,43 @@ NullpunktData.load({ lessons: [new URLSearchParams(location.search).get('lesson'
 
     // ---------- editor: CodeMirror when vendor/codemirror is loaded, a plain textarea otherwise ----------
     // Both give the same small interface: value (get/set), readOnly, onInput(fn), setDiagnostics(list), el.
+    const io = window.IntersectionObserver ? new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting && e.target.npEditor) e.target.npEditor.ensure();
+    }), { rootMargin: '600px 0px' }) : null;
+
     function makeEditor(source, opts) {
         const listeners = [];
         if (window.NullpunktCM) {
+            // CodeMirror is made when the editor first comes near the screen (a lesson has 30 and more); until then
+            // the code is shown highlighted, and the editor's API works on the text alone
             const host = el('div', 'np-editor');
-            const cm = NullpunktCM.create(host, { doc: source, readOnly: !!opts.readOnly, label: 'C source code',
-                onChange: v => listeners.forEach(f => f(v)), onRun: () => opts.onRunKey && opts.onRunKey() });
+            let cm = null, doc = source, diags = null;
+            const wait = el('pre', 'np-cm-wait');
+            const paint = () => { wait.innerHTML = NullpunktCM.highlight(doc) + '\n'; };
+            paint();
+            host.appendChild(wait);
+            const ensure = () => {
+                if (cm) return cm;
+                if (io) io.unobserve(host);
+                wait.remove();
+                cm = NullpunktCM.create(host, { doc: doc, readOnly: !!opts.readOnly, label: 'C source code',
+                    onChange: v => listeners.forEach(f => f(v)), onRun: () => opts.onRunKey && opts.onRunKey() });
+                if (diags) cm.setDiagnostics(diags);
+                return cm;
+            };
             const ed = {
-                el: host, readOnly: !!opts.readOnly,
-                get value() { return cm.getValue(); }, set value(v) { cm.setValue(v); },
-                onInput: f => listeners.push(f), setDiagnostics: list => cm.setDiagnostics(list),
+                el: host, readOnly: !!opts.readOnly, ensure: ensure,
+                get value() { return cm ? cm.getValue() : doc; },
+                set value(v) { if (cm) cm.setValue(v); else { doc = v; paint(); listeners.forEach(f => f(v)); } },
+                onInput: f => listeners.push(f),
+                setDiagnostics: list => { if (cm) cm.setDiagnostics(list); else diags = list; },
             };
             host.npEditor = ed;
+            if (io) io.observe(host); else ensure();
+            // a click or Tab into the waiting code makes the editor at once
+            wait.tabIndex = 0;
+            wait.setAttribute('aria-label', 'C source code');
+            wait.addEventListener('focus', () => { ensure().focus(); });
             return ed;
         }
         const ta = el('textarea', 'np-editor');
@@ -214,6 +239,23 @@ NullpunktData.load({ lessons: [new URLSearchParams(location.search).get('lesson'
         tbl.appendChild(body);
         return tbl;
     }
+    /** Mark one line (from 1) of the code shown in a code box, or none (0): a band behind the line, laid over the
+     *  editor's scroller, so CodeMirror's own DOM is never touched. */
+    function markLine(box, line) {
+        const host = box && box.querySelector('div.np-editor');
+        if (host && host.npEditor && host.npEditor.ensure) host.npEditor.ensure();
+        const sc = box && box.querySelector('.cm-scroller');
+        if (!sc) return;
+        let m = sc.querySelector('.np-line-mark');
+        const ln = line ? sc.querySelectorAll('.cm-line')[line - 1] : null;
+        if (!ln) { if (m) m.remove(); return; }
+        if (!m) { m = el('div', 'np-line-mark'); m.setAttribute('aria-hidden', 'true'); sc.appendChild(m); }
+        m.style.top = (ln.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop) + 'px';
+        m.style.height = ln.getBoundingClientRect().height + 'px';
+        const v = ln.getBoundingClientRect(), r = sc.getBoundingClientRect();
+        if (v.top < r.top || v.bottom > r.bottom) sc.scrollTop += v.top - r.top - r.height / 3;
+    }
+
     function renderTrace(nd) {
         const t = traceOf(nd.ref, nd.vars), fig = el('figure', 'np-trace');
         if (!t) { fig.textContent = '(trace ' + nd.ref + ' not generated)'; return fig; }
@@ -231,10 +273,20 @@ NullpunktData.load({ lessons: [new URLSearchParams(location.search).get('lesson'
         const live = el('span', 'sr-only'); live.setAttribute('aria-live', 'polite');
         function show() {
             rows.forEach((r, i) => { r.hidden = i >= shown; r.classList.toggle('np-trace-now', i === shown - 1 && shown < rows.length); });
+            // the line of the current step, in the code shown above the table (none once every step is shown)
+            mark();
             step.disabled = shown >= rows.length; all.disabled = shown >= rows.length;
             const r = t.rows[shown - 1];
             live.textContent = U.traceLine + ' ' + r.line + ': ' + nd.vars.map((v, j) => v + ' = ' + r.values[j]).join(', ');
         }
+        // after the page is laid out (the first call comes before the figure is in the page), and again on resize
+        function mark() {
+            requestAnimationFrame(() => {
+                const sec = fig.closest('section') || document;
+                markLine(sec.querySelector('.np-code[data-ref="' + nd.ref + '"]'), shown < rows.length ? t.rows[shown - 1].line : 0);
+            });
+        }
+        window.addEventListener('resize', mark, { passive: true });
         step.addEventListener('click', () => { shown++; show(); });
         all.addEventListener('click', () => { shown = rows.length; show(); });
         again.addEventListener('click', () => { shown = 1; show(); });
@@ -347,6 +399,7 @@ NullpunktData.load({ lessons: [new URLSearchParams(location.search).get('lesson'
     function renderCode(nd) {
         const code = ix.code[nd.ref];
         const cb = codeBox(code.source, { readOnly: nd.mode !== 'run', stdin: code.stdin });
+        cb.box.dataset.ref = code.id;          // a trace table of the same code marks its lines here
         if (nd.mode === 'predict') {
             const wrap = el('div', 'np-predict');
             const label = el('label', 'np-label', esc(U.yourPrediction));

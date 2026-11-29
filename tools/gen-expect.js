@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fill the generated fields (⚙, S00-schema) — data/generated/<chapter folder>/<lesson>.js and data/generated/outline.js —
+ * Fill the generated fields (⚙, S00-schema) — data/generated/<chapter folder>/<lesson>.js, data/generated/outline.js and
+ * the search documents data/generated/search-<lang>.js —
  * by really compiling and running every code record and every exercise test with gcc and with the browser's compiler
  * (XCC). Authors never write outputs, compiler messages or mistake symptoms by hand (S.CH.05, S.PIT.03).
  *
@@ -178,6 +179,13 @@ const program = (source, rec) => ({ source, stdin: rec.stdin || '', args: rec.ar
     files['data/generated/outline.js'] = head + 'The exercise items of every written lesson, for the progress shown on the path. */\n' +
         '(function (g) { var N = g.Nullpunkt = g.Nullpunkt || { files: {} }; N.outline = ' + JSON.stringify(outline, null, 1) + ';\n' +
         '})(typeof window !== \'undefined\' ? window : globalThis);\n';
+    // the search documents of each language, so a page searches without loading every lesson (lib/Search.js)
+    const Search = require(path.join(root, 'lib/Search.js'));
+    ['fa', 'de', 'en'].forEach(lang => {
+        files['data/generated/search-' + lang + '.js'] = head + 'The search documents of the course in ' + lang + ' (lib/Search.js docsOf). */\n' +
+            '(function (g) { var N = g.Nullpunkt = g.Nullpunkt || { files: {} }; (N.searchDocs = N.searchDocs || {}).' + lang + ' = ' +
+            JSON.stringify(Search.docsOf(N.index, lang)) + ';\n})(typeof window !== \'undefined\' ? window : globalThis);\n';
+    });
     fs.rmSync(tmpRoot, { recursive: true, force: true });
 
     // what is in data/generated/ now (besides README.md)
