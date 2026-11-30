@@ -82,12 +82,28 @@ async function runXcc(input) {
     const c = engine.compile(input.source);
     const res = { compiled: c.ok, diagnostics: c.diagnostics, log: c.log.trim() };
     if (!c.ok || input.noRun) return res;
-    let stdout = '', stderr = '';
-    const r = await engine.run(c.wasm, { stdin: input.stdin || '', args: input.args, files: input.files,
-        onOutput: (t, isErr) => { if (isErr) stderr += t; else stdout += t; } });
-    Object.assign(res, { stdout, stderr, exitCode: r.exitCode });
+    const r = await runTimed(c.wasm, input);
+    Object.assign(res, { stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode });
     if (r.trap) res.trap = r.trap;
     return res;
+}
+
+/** run in a worker thread with the 5 s limit (C.CMP.01): a program that never ends gets trap 'timeout', as with gcc */
+const { Worker } = require('worker_threads');
+let worker = null;
+function runTimed(wasm, input) {
+    if (!worker) { worker = new Worker(path.join(__dirname, 'xcc-worker.js')); worker.unref(); }
+    const w = worker;
+    return new Promise(resolve => {
+        const timer = setTimeout(() => {
+            w.removeAllListeners('message');
+            w.terminate();
+            worker = null;
+            resolve({ stdout: '', stderr: '', exitCode: null, trap: 'timeout' });
+        }, 5000);
+        w.once('message', r => { clearTimeout(timer); resolve(r); });
+        w.postMessage({ wasm, stdin: input.stdin || '', args: input.args, files: input.files });
+    });
 }
 
 const program = (source, rec) => ({ source, stdin: rec.stdin || '', args: rec.args || [], files: rec.files || {} });

@@ -58,7 +58,7 @@ NullpunktData.load({ lessons: [new URLSearchParams(location.search).get('lesson'
     }
     function describeEnd(r) {
         if (r.stopped) return [U.stopped, 'warn'];
-        if (r.timedOut) return [U.timedOut.replace('{s}', TIMEOUT_MS / 1000), 'error'];
+        if (r.timedOut || r.trap === 'timeout') return [U.timedOut.replace('{s}', TIMEOUT_MS / 1000), 'error'];   // 'timeout': a recorded run (gen-expect)
         if (r.error) return [U.trap['runtime-error'], 'error'];
         if (r.trap) return [U.trap[r.trap] || U.trap['runtime-error'], 'error'];
         return [U.exit.replace('{code}', r.exitCode), r.exitCode === 0 ? 'ok' : 'warn'];
