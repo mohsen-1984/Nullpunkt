@@ -152,6 +152,11 @@ ix.codeList.forEach(c => {
         if (!e.gcc.compiled || (!e.gcc.trap && e.gcc.exitCode === 0)) err('S.CH.05', c.id, 'intent runtime-error, but it runs without error');
     } else if (c.intent === 'platform') {
         if (sameOut) warn('S.STD.02', c.id, 'intent platform, but gcc and XCC give the same result');
+    } else if (c.intent === 'random') {
+        // a different result on every run (rand seeded from the clock): compiled by both, warning-free, never recorded
+        if (!e.gcc.compiled || e.gcc.diagnostics.length) err('S.CH.05', c.id, 'intent random, but gcc ' + (e.gcc.compiled ? 'warns: ' + e.gcc.diagnostics[0].message : 'does not compile it'));
+        else if (!e.xcc.compiled) err('S.CH.05', c.id, 'intent random, but XCC does not compile it');
+        if (codeMode[c.id] === 'predict') err('S.CH.05', c.id, 'intent random cannot be predicted');
     } else if (c.intent !== 'ub') err('S.CH.05', c.id, 'unknown intent ' + c.intent);
     if (c.asm && !(e.gcc && e.gcc.asm)) err('C.ORI.01', c.id, 'asm: true, but no generated assembly — run node tools/gen-expect.js');
     if (codeMode[c.id] === 'predict' && c.source.split('\n').filter(Boolean).length > 12) err(rule('C.PRD.01'), c.id, 'predict code longer than 12 lines');
@@ -385,7 +390,11 @@ usedIcons.forEach(n => { if (!icons[n]) err(rule('S.AST.01'), n, 'icon not in ve
         if (!e) { err('S.CH.05', key, 'no generated trace — run node tools/gen-expect.js'); return; }
         if (e.hash !== hash([code.source, t.vars, code.stdin || '', tag])) { err('S.CH.05', key, 'generated trace is stale — run node tools/gen-expect.js'); return; }
         if (e.error) { err('S.CH.05', key, 'trace: ' + e.error); return; }
-        const declared = new Set(); code.source.split('\n').forEach(l => Trace.declsOf(l).forEach(d => declared.add(d.name)));
+        // declared on a line of its own, or in the head of a for (lib/Trace.js follows both)
+        const declared = new Set(); code.source.split('\n').forEach(l => {
+            const fh = l.match(/^\s*for\s*\(\s*([^;]*?)\s*;/);
+            Trace.declsOf(fh ? fh[1] + ';' : l).forEach(d => declared.add(d.name));
+        });
         t.vars.forEach(v => { if (!declared.has(v)) err('S.CH.05', key, 'traced variable ' + v + ' is not declared in main'); });
         if (!e.rows.length) err('S.CH.05', key, 'trace has no rows');
     });

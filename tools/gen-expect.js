@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fill the generated fields (⚙, S00-schema) — data/generated/<chapter folder>/<lesson>.js and data/generated/outline.js —
+ * Fill the generated fields (⚙, S00-schema) — data/generated/<chapter folder>/<lesson>.js, data/generated/outline.js and
+ * the search documents data/generated/search-<lang>.js —
  * by really compiling and running every code record and every exercise test with gcc and with the browser's compiler
  * (XCC). Authors never write outputs, compiler messages or mistake symptoms by hand (S.CH.05, S.PIT.03).
  *
@@ -81,12 +82,28 @@ async function runXcc(input) {
     const c = engine.compile(input.source);
     const res = { compiled: c.ok, diagnostics: c.diagnostics, log: c.log.trim() };
     if (!c.ok || input.noRun) return res;
-    let stdout = '', stderr = '';
-    const r = await engine.run(c.wasm, { stdin: input.stdin || '', args: input.args, files: input.files,
-        onOutput: (t, isErr) => { if (isErr) stderr += t; else stdout += t; } });
-    Object.assign(res, { stdout, stderr, exitCode: r.exitCode });
+    const r = await runTimed(c.wasm, input);
+    Object.assign(res, { stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode });
     if (r.trap) res.trap = r.trap;
     return res;
+}
+
+/** run in a worker thread with the 5 s limit (C.CMP.01): a program that never ends gets trap 'timeout', as with gcc */
+const { Worker } = require('worker_threads');
+let worker = null;
+function runTimed(wasm, input) {
+    if (!worker) { worker = new Worker(path.join(__dirname, 'xcc-worker.js')); worker.unref(); }
+    const w = worker;
+    return new Promise(resolve => {
+        const timer = setTimeout(() => {
+            w.removeAllListeners('message');
+            w.terminate();
+            worker = null;
+            resolve({ stdout: '', stderr: '', exitCode: null, trap: 'timeout' });
+        }, 5000);
+        w.once('message', r => { clearTimeout(timer); resolve(r); });
+        w.postMessage({ wasm, stdin: input.stdin || '', args: input.args, files: input.files });
+    });
 }
 
 const program = (source, rec) => ({ source, stdin: rec.stdin || '', args: rec.args || [], files: rec.files || {} });
@@ -98,7 +115,7 @@ const program = (source, rec) => ({ source, stdin: rec.stdin || '', args: rec.ar
     for (const code of N.index.codeList) {
         const input = program(code.source, code);
         // code with undefined behavior (or a warning about it) is compiled but not run: its output is not reproducible
-        const run = Object.assign({ noRun: code.intent === 'ub' || code.intent === 'warning', asm: !!code.asm }, input);
+        const run = Object.assign({ noRun: code.intent === 'ub' || code.intent === 'warning' || code.intent === 'random', asm: !!code.asm }, input);
         out.code[code.id] = { hash: hash([input, tag]), gcc: runGcc(run), xcc: await runXcc(run) };
     }
 
@@ -178,6 +195,13 @@ const program = (source, rec) => ({ source, stdin: rec.stdin || '', args: rec.ar
     files['data/generated/outline.js'] = head + 'The exercise items of every written lesson, for the progress shown on the path. */\n' +
         '(function (g) { var N = g.Nullpunkt = g.Nullpunkt || { files: {} }; N.outline = ' + JSON.stringify(outline, null, 1) + ';\n' +
         '})(typeof window !== \'undefined\' ? window : globalThis);\n';
+    // the search documents of each language, so a page searches without loading every lesson (lib/Search.js)
+    const Search = require(path.join(root, 'lib/Search.js'));
+    ['fa', 'de', 'en'].forEach(lang => {
+        files['data/generated/search-' + lang + '.js'] = head + 'The search documents of the course in ' + lang + ' (lib/Search.js docsOf). */\n' +
+            '(function (g) { var N = g.Nullpunkt = g.Nullpunkt || { files: {} }; (N.searchDocs = N.searchDocs || {}).' + lang + ' = ' +
+            JSON.stringify(Search.docsOf(N.index, lang)) + ';\n})(typeof window !== \'undefined\' ? window : globalThis);\n';
+    });
     fs.rmSync(tmpRoot, { recursive: true, force: true });
 
     // what is in data/generated/ now (besides README.md)

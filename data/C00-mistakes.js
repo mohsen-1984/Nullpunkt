@@ -653,6 +653,188 @@
                     en: '`switch` only asks "equal to this constant?". A `case` label must be a number the compiler knows before running, so variables and comparisons have no place there; gcc says `case label does not reduce to an integer constant`. For ranges and "more than", write `if`.',
                 },
             },
+            {
+                id: 'R-02', dim: 'R', src: 'SRC.developmental',
+                title: {
+                    fa: 'حلقه‌ای که چیزی را که شرطش می‌سنجد عوض نمی‌کند',
+                    de: 'Eine Schleife, die nicht ändert, was ihre Bedingung prüft',
+                    en: 'A loop that never changes what its condition tests',
+                },
+                wrong: 'C.L15.K04', right: 'C.L15.K05',
+                why: {
+                    fa: 'شرط `n > 0` را می‌سنجد، ولی هیچ خطی در بدنه `n` را عوض نمی‌کند؛ پس شرط برای همیشه درست می‌ماند. compiler چیزی نمی‌گوید، چون این از نظر زبان یک برنامهٔ درست است. برنامه هیچ‌وقت تمام نمی‌شود: در این صفحه پس از 5 ثانیه متوقف می‌شود، و روی کامپیوتر خودت با Ctrl+C. برای هر حلقه بپرس: کدام خط بدنه مرا به پایان نزدیک‌تر می‌کند؟',
+                    de: 'Die Bedingung prüft `n > 0`, aber keine Zeile im Rumpf ändert `n`; die Bedingung bleibt also für immer wahr. Der Compiler sagt nichts, denn für die Sprache ist das ein richtiges Programm. Das Programm endet nie: Auf dieser Seite wird es nach 5 Sekunden gestoppt, auf deinem Rechner mit Strg+C. Frag bei jeder Schleife: Welche Zeile im Rumpf bringt mich dem Ende näher?',
+                    en: 'The condition tests `n > 0`, but no line in the body changes `n`; so the condition stays true for ever. The compiler says nothing, because to the language this is a correct program. The program never finishes: on this page it is stopped after 5 seconds, on your own computer with Ctrl+C. For every loop, ask: which line in the body brings me closer to the end?',
+                },
+            },
+            {
+                id: 'M-12', dim: 'M', src: 'SRC.language', contrast: 'CT.false',
+                title: {
+                    fa: 'فکر کنی `while` شرطش را همیشه، حتی وسط بدنه، می‌پاید',
+                    de: 'Glauben, dass `while` seine Bedingung ständig überwacht, auch mitten im Rumpf',
+                    en: 'Thinking `while` watches its condition all the time, even in the middle of the body',
+                },
+                wrong: 'C.L15.K06', right: 'C.L15.K07',
+                why: {
+                    fa: '«while» در انگلیسی یعنی «در همان حال که»، و حس می‌شود حلقه در لحظه‌ای که شرط نادرست شد می‌ایستد. ولی `while` شرط را فقط در بالای حلقه، پیش از هر دور، می‌سنجد؛ دوری که شروع شده تا آخر اجرا می‌شود. پس `balance` به `-2` می‌رسد. شرطی بنویس که پیش از کار بپرسد آیا کار مجاز است: `balance >= 4`.',
+                    de: '„while“ heißt im Englischen „während“, und es fühlt sich an, als hielte die Schleife in dem Moment an, in dem die Bedingung falsch wird. Aber `while` prüft die Bedingung nur oben, vor jeder Runde; eine begonnene Runde läuft bis zum Ende. Deshalb erreicht `balance` den Wert `-2`. Schreib eine Bedingung, die vor der Arbeit fragt, ob sie erlaubt ist: `balance >= 4`.',
+                    en: '"While" in English means "during the time that", and it feels as if the loop stops the moment the condition becomes false. But `while` tests the condition only at the top, before each round; a round that has begun runs to its end. That is why `balance` reaches `-2`. Write a condition that asks before the work whether the work is allowed: `balance >= 4`.',
+                },
+            },
+            {
+                id: 'E-16', dim: 'E', src: 'SRC.developmental',
+                title: {
+                    fa: 'ویرگول به‌جای `;` در سرِ `for`',
+                    de: 'Kommas statt `;` im Kopf von `for`',
+                    en: 'Commas instead of `;` in the head of `for`',
+                },
+                wrong: 'C.L16.K12', right: 'C.L16.K13',
+                why: {
+                    fa: 'سه بخش سرِ `for` سه کار جدا هستند و با `;` جدا می‌شوند، مثل سه statement. ویرگول در C معنای دیگری دارد: `int i = 0, j = 1` دو متغیر اعلان می‌کند. پس compiler پس از `int i = 0,` منتظر متغیر دوم است و `i < 3` را نمی‌فهمد.',
+                    de: 'Die drei Teile im Kopf von `for` sind drei getrennte Aufgaben und werden mit `;` getrennt, wie drei Statements. Das Komma hat in C eine andere Bedeutung: `int i = 0, j = 1` deklariert zwei Variablen. Nach `int i = 0,` erwartet der Compiler also eine zweite Variable und versteht `i < 3` nicht.',
+                    en: 'The three parts of the head of `for` are three separate jobs and are separated by `;`, like three statements. The comma means something else in C: `int i = 0, j = 1` declares two variables. So after `int i = 0,` the compiler expects a second variable and does not understand `i < 3`.',
+                },
+            },
+            {
+                id: 'E-17', dim: 'E', src: 'SRC.prior', contrast: 'CT.false',
+                title: {
+                    fa: 'به کار بردن شمارندهٔ `for` پس از حلقه',
+                    de: 'Den Zähler von `for` nach der Schleife benutzen',
+                    en: 'Using the `for` counter after the loop',
+                },
+                wrong: 'C.L16.K08', right: 'C.L16.K09',
+                why: {
+                    fa: 'در Python متغیر حلقه پس از حلقه با آخرین مقدارش باقی می‌ماند. در C، متغیری که در سرِ `for` اعلان شده فقط درون حلقه وجود دارد؛ پس از `}` آن نام دیگر معنا ندارد و gcc می‌گوید `\'i\' undeclared`. مقداری را که بعداً لازم داری در متغیری بیرون از حلقه نگه دار.',
+                    de: 'In Python bleibt die Schleifenvariable nach der Schleife mit ihrem letzten Wert erhalten. In C gibt es eine im Kopf von `for` deklarierte Variable nur in der Schleife; nach der `}` bedeutet der Name nichts mehr, und gcc sagt `\'i\' undeclared`. Halte einen Wert, den du später brauchst, in einer Variablen außerhalb der Schleife.',
+                    en: 'In Python, the loop variable stays after the loop with its last value. In C, a variable declared in the head of `for` exists only inside the loop; after the `}` the name means nothing, and gcc says `\'i\' undeclared`. Keep a value you need later in a variable outside the loop.',
+                },
+            },
+            {
+                id: 'W-09', dim: 'W', src: 'SRC.developmental',
+                title: {
+                    fa: '`;` پس از `for (…)`',
+                    de: '`;` nach `for (…)`',
+                    en: '`;` after `for (…)`',
+                },
+                wrong: 'C.L16.K10', right: 'C.L16.K11',
+                why: {
+                    fa: 'همان دام `if` در [[lesson:C.L12]]: `;` تنها یک statement خالی است و بدنهٔ حلقه می‌شود. حلقه پنج بار «هیچ» کار می‌کند و بلوک بعدی یک‌بار اجرا می‌شود. gcc فقط به‌خاطر تورفتگی هشدار می‌دهد: `this \'for\' clause does not guard...`. اگر بلوک هم‌تراز نوشته شود، هیچ هشداری نمی‌آید.',
+                    de: 'Dieselbe Falle wie bei `if` in [[lesson:C.L12]]: Ein einzelnes `;` ist ein leeres Statement und wird zum Rumpf der Schleife. Die Schleife tut fünfmal „nichts“, und der Block danach läuft einmal. gcc warnt nur wegen der Einrückung: `this \'for\' clause does not guard...`. Ist der Block gleich eingerückt, kommt keine Warnung.',
+                    en: 'The same trap as with `if` in [[lesson:C.L12]]: a lone `;` is an empty statement and becomes the loop\'s body. The loop does "nothing" five times, and the block after it runs once. gcc only warns because of the indentation: `this \'for\' clause does not guard...`. If the block is indented level with it, no warning comes.',
+                },
+            },
+            {
+                id: 'E-18', dim: 'E', src: 'SRC.developmental',
+                title: {
+                    fa: '`;` جاافتاده پس از `while (…)` در `do … while`',
+                    de: 'Fehlendes `;` nach `while (…)` in `do … while`',
+                    en: 'Missing `;` after `while (…)` in `do … while`',
+                },
+                wrong: 'C.L17.K06', right: 'C.L17.K07',
+                why: {
+                    fa: 'دست یاد گرفته که پس از `while (…)` هیچ `;` نگذارد، چون در `while` معمولی بدنه پس از آن می‌آید. در `do … while` بدنه پیش از آن آمده، و `while (…)` پایان statement است؛ پس `;` لازم است. gcc خطا را در خط بعد گزارش می‌کند: `expected \';\' before \'printf\'`.',
+                    de: 'Die Hand hat gelernt, nach `while (…)` kein `;` zu setzen, weil beim gewöhnlichen `while` der Rumpf danach kommt. Bei `do … while` kam der Rumpf schon davor, und `while (…)` beendet das Statement; also ist das `;` nötig. gcc meldet den Fehler bei der nächsten Zeile: `expected \';\' before \'printf\'`.',
+                    en: 'The hand has learned to put no `;` after `while (…)`, because in an ordinary `while` the body comes next. In `do … while` the body came before, and `while (…)` ends the statement; so the `;` is needed. gcc reports the error at the next line: `expected \';\' before \'printf\'`.',
+                },
+            },
+            {
+                id: 'R-03', dim: 'R', src: 'SRC.developmental',
+                title: {
+                    fa: '`continue` در `while` که از روی گام حلقه می‌پرد',
+                    de: '`continue` in `while`, das über den Schritt der Schleife springt',
+                    en: '`continue` in a `while` that jumps over the loop\'s step',
+                },
+                wrong: 'C.L17.K08', right: 'C.L17.K09',
+                why: {
+                    fa: '`continue` بقیهٔ دور را رها می‌کند، و در `while` گام حلقه (`day++`) هم جزو همین بقیه است. پس `day` در 2 گیر می‌کند و حلقه هرگز تمام نمی‌شود. در `for` گام بخشی از سر است و `continue` آن را اجرا می‌کند. در `while`، گام را پیش از هر `continue` بگذار، یا `for` بنویس.',
+                    de: '`continue` lässt den Rest der Runde aus, und bei `while` gehört der Schritt der Schleife (`day++`) zu diesem Rest. `day` bleibt also bei 2 hängen, und die Schleife endet nie. Bei `for` ist der Schritt Teil des Kopfes, und `continue` führt ihn aus. Setz bei `while` den Schritt vor jedes `continue`, oder schreib `for`.',
+                    en: '`continue` skips the rest of the round, and in a `while` the loop\'s step (`day++`) is part of that rest. So `day` gets stuck at 2 and the loop never ends. In `for` the step is part of the head, and `continue` runs it. In a `while`, put the step before any `continue`, or write `for`.',
+                },
+            },
+            {
+                id: 'S-03', dim: 'S', src: 'SRC.developmental',
+                title: {
+                    fa: 'دوباره پرسیدن پس از ورودی بد، بی دور انداختن آن',
+                    de: 'Nach schlechter Eingabe erneut fragen, ohne sie wegzuwerfen',
+                    en: 'Asking again after bad input without throwing it away',
+                },
+                wrong: 'C.L17.K05', right: 'C.L17.K04',
+                why: {
+                    fa: 'وقتی `scanf` نمی‌تواند `five` را عدد بخواند، آن را در buffer باقی می‌گذارد. دور بعد همان `five` را می‌بیند، دوباره صفر می‌دهد، و این تا ابد ادامه دارد: یک ورودی بد کل برنامه را از کار می‌اندازد. در یک server، این یعنی هر کسی می‌تواند با یک خط سرویس را متوقف کند. بقیهٔ خط بد را با `getchar` تا `\'\\n\'` بخوان و دور بینداز، و با `EOF` تمام کن.',
+                    de: 'Wenn `scanf` `five` nicht als Zahl lesen kann, lässt es das im Buffer liegen. Die nächste Runde sieht dasselbe `five`, gibt wieder 0 zurück, und das geht ewig so weiter: Eine schlechte Eingabe legt das ganze Programm lahm. Auf einem Server heißt das, jeder kann den Dienst mit einer Zeile anhalten. Lies den Rest der schlechten Zeile mit `getchar` bis `\'\\n\'` und wirf ihn weg, und beende bei `EOF`.',
+                    en: 'When `scanf` cannot read `five` as a number, it leaves it in the buffer. The next round sees the same `five`, returns 0 again, and this goes on for ever: one bad input brings the whole program to a stop. On a server, that means anyone can halt the service with one line. Read the rest of the bad line with `getchar` up to `\'\\n\'` and throw it away, and finish on `EOF`.',
+                },
+            },
+            {
+                id: 'L-05', dim: 'L', src: 'SRC.developmental',
+                title: {
+                    fa: 'یک شمارنده برای دو حلقهٔ تودرتو',
+                    de: 'Ein Zähler für zwei verschachtelte Schleifen',
+                    en: 'One counter for two nested loops',
+                },
+                wrong: 'C.L18.K05', right: 'C.L18.K06',
+                why: {
+                    fa: 'وقتی هر دو حلقه یک متغیر را می‌شمارند، حلقهٔ درونی شمارش بیرونی را خراب می‌کند: پس از اولین دور درونی، `i` دیگر جای حلقهٔ بیرونی را نشان نمی‌دهد. compiler چیزی نمی‌گوید، چون هر دو حلقه به‌تنهایی درست‌اند. شمارنده را در سرِ هر `for` اعلان کن و نامی بده که بگوید چه می‌شمارد.',
+                    de: 'Wenn beide Schleifen dieselbe Variable zählen, zerstört die innere Schleife die Zählung der äußeren: Nach der ersten inneren Runde zeigt `i` nicht mehr, wo die äußere Schleife steht. Der Compiler sagt nichts, denn jede Schleife für sich ist richtig. Deklarier den Zähler im Kopf jedes `for` und gib ihm einen Namen, der sagt, was er zählt.',
+                    en: 'When both loops count the same variable, the inner loop ruins the outer loop\'s count: after the first inner round, `i` no longer shows where the outer loop is. The compiler says nothing, because each loop on its own is correct. Declare the counter in the head of each `for` and give it a name that says what it counts.',
+                },
+            },
+            {
+                id: 'M-13', dim: 'M', src: 'SRC.developmental',
+                title: {
+                    fa: 'فکر کنی `break` از هر دو حلقه بیرون می‌برد',
+                    de: 'Glauben, dass `break` aus beiden Schleifen hinausführt',
+                    en: 'Thinking `break` leaves both loops',
+                },
+                wrong: 'C.L18.K07', right: 'C.L18.K08',
+                why: {
+                    fa: '`break` فقط نزدیک‌ترین حلقه را ترک می‌کند. حلقهٔ بیرونی دور بعدش را می‌زند و جست‌وجو ادامه پیدا می‌کند. برای پایان دادن به هر دو، یک `bool` مثل `found` بساز و آن را در شرط هر دو حلقه بگذار.',
+                    de: '`break` verlässt nur die nächste Schleife. Die äußere Schleife dreht ihre nächste Runde, und die Suche geht weiter. Um beide zu beenden, leg ein `bool` wie `found` an und setz es in die Bedingung beider Schleifen.',
+                    en: '`break` leaves only the nearest loop. The outer loop goes on to its next round, and the search continues. To end both, make a `bool` such as `found` and put it in the condition of both loops.',
+                },
+            },
+            {
+                id: 'L-06', dim: 'L', src: 'SRC.developmental',
+                title: {
+                    fa: 'یک دور بیشتر یا کمتر: `<=` و `<` جابه‌جا',
+                    de: 'Eine Runde zu viel oder zu wenig: `<=` und `<` vertauscht',
+                    en: 'One round too many or too few: `<=` and `<` swapped',
+                },
+                wrong: 'C.L19.K04', right: 'C.L19.K05',
+                why: {
+                    fa: 'هر دو شکل درست به نظر می‌رسند و هیچ پیامی نمی‌آید؛ فقط خروجی یک چیز بیشتر یا کمتر دارد. با سه پرسش بسنج: اولین مقدار شمارنده چیست، آخرین مقداری که بدنه با آن اجرا می‌شود چیست، و پس چند دور؟ شمارش معکوس از 5 تا 1 یعنی آخرین مقدار 1، پس `i >= 1`.',
+                    de: 'Beide Formen sehen richtig aus, und es kommt keine Meldung; nur hat die Ausgabe ein Ding zu viel oder zu wenig. Prüf mit drei Fragen: Was ist der erste Wert des Zählers, mit welchem letzten Wert läuft der Rumpf, und also wie viele Runden? Ein Countdown von 5 bis 1 heißt: letzter Wert 1, also `i >= 1`.',
+                    en: 'Both forms look right, and no message comes; the output just has one thing too many or too few. Check with three questions: what is the counter\'s first value, what is the last value the body runs with, and so how many rounds? A countdown from 5 to 1 means the last value is 1, so `i >= 1`.',
+                },
+            },
+            {
+                id: 'L-07', dim: 'L', src: 'SRC.developmental',
+                title: {
+                    fa: 'جداکننده پس از آخرین چیز هم: `1, 2, 3, `',
+                    de: 'Ein Trennzeichen auch nach dem letzten Ding: `1, 2, 3, `',
+                    en: 'A separator after the last thing too: `1, 2, 3, `',
+                },
+                wrong: 'C.L19.K06', right: 'C.L19.K07',
+                why: {
+                    fa: 'میان `n` چیز فقط `n - 1` جداکننده هست، مثل تیرهای نرده و فاصله‌های میانشان. اگر جداکننده را پس از هر چیز چاپ کنی، یکی زیادی در پایان می‌ماند. آن را **پیش** از هر چیز جز اولی چاپ کن: `if (i > 0)`.',
+                    de: 'Zwischen `n` Dingen stehen nur `n - 1` Trennzeichen, wie die Abstände zwischen Zaunpfählen. Gibst du das Trennzeichen nach jedem Ding aus, bleibt am Ende eins zu viel. Gib es **vor** jedem Ding außer dem ersten aus: `if (i > 0)`.',
+                    en: 'Between `n` things there are only `n - 1` separators, like the gaps between fence posts. If you print the separator after every thing, one too many is left at the end. Print it **before** every thing but the first: `if (i > 0)`.',
+                },
+            },
+            {
+                id: 'U-07', dim: 'U', src: 'SRC.math', contrast: 'CT.false',
+                title: {
+                    fa: 'جمع یا ضربی که در حلقه از `int` بیرون می‌زند',
+                    de: 'Eine Summe oder ein Produkt, das in einer Schleife über `int` hinauswächst',
+                    en: 'A sum or product that outgrows `int` in a loop',
+                },
+                wrong: 'C.L19.K08', right: 'C.L19.K09',
+                why: {
+                    fa: 'در ریاضی عددها حد ندارند، ولی `int` تا حدود 2.1 میلیارد جا دارد. 13! از این بیشتر است، و سرریز یک `int` علامت‌دار در C رفتار تعریف‌نشده است: نتیجه می‌تواند هر چیزی باشد. برخلاف `365 * 24 * …` در [[lesson:C.L05]]، اینجا compiler هیچ هشداری نمی‌دهد، چون عدد فقط هنگام اجرا بزرگ می‌شود. از پیش حساب کن آخرین مقدار چقدر بزرگ است، و برای آن `long long` و `%lld` بگذار.',
+                    de: 'In der Mathematik haben Zahlen keine Grenze, aber `int` fasst nur bis etwa 2,1 Milliarden. 13! ist größer, und der Überlauf eines vorzeichenbehafteten `int` ist in C undefiniertes Verhalten: Das Ergebnis kann alles sein. Anders als bei `365 * 24 * …` in [[lesson:C.L05]] warnt der Compiler hier nicht, weil die Zahl erst beim Ausführen groß wird. Rechne vorher aus, wie groß der letzte Wert wird, und nimm dafür `long long` und `%lld`.',
+                    en: 'In maths numbers have no limit, but `int` holds only up to about 2.1 billion. 13! is larger, and the overflow of a signed `int` is undefined behaviour in C: the result can be anything. Unlike `365 * 24 * …` in [[lesson:C.L05]], the compiler gives no warning here, because the number only grows large while running. Work out beforehand how large the last value gets, and use `long long` and `%lld` for it.',
+                },
+            },
         ],
     };
 })(typeof window !== 'undefined' ? window : globalThis);

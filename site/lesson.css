@@ -127,6 +127,9 @@ div.np-editor { border: 1px solid var(--np-line); border-radius: 6px; overflow: 
 div.np-editor .cm-editor { background: var(--np-code-bg); color: var(--np-code-text); font-size: .9rem; }
 div.np-editor .cm-editor.cm-focused { outline: 2px solid var(--np-accent); outline-offset: -1px; }
 div.np-editor .cm-scroller { font-family: var(--np-mono); line-height: 1.55; }
+/* the code shown until the editor is made (site/lesson.js makeEditor): same font, lines and gutter width */
+.np-cm-wait { margin: 0; padding: 4px 6px 4px 3.6em; font: .9rem/1.55 var(--np-mono); color: var(--np-code-text); white-space: pre; overflow-x: auto;
+    box-shadow: inset 2.9em 0 0 var(--np-soft); }
 div.np-editor .cm-gutters { background: var(--np-soft); color: var(--np-muted); border-right: 1px solid var(--np-line); }
 div.np-editor .cm-activeLine { background: color-mix(in srgb, var(--np-accent) 6%, transparent); }
 div.np-editor .cm-activeLineGutter { background: color-mix(in srgb, var(--np-accent) 12%, transparent); }
@@ -179,6 +182,9 @@ div.np-editor .cm-tooltip { background: var(--np-bg); color: var(--np-ink); bord
 .np-trace-table td.np-trace-out { text-align: start; }
 .np-trace-table td.np-trace-changed { font-weight: 700; color: var(--np-accent); }
 .np-trace-table tr.np-trace-now td { background: var(--np-accent-soft); }
+/* the line of the current trace step, in the code above the table */
+.np-code .cm-scroller { position: relative; z-index: 0; }   /* own stacking context: the mark sits behind the text */
+.np-line-mark { position: absolute; inset-inline: 0; background: var(--np-accent-soft); box-shadow: inset 3px 0 0 var(--np-accent); pointer-events: none; z-index: -1; }
 .np-trace-in { width: 6ch; font: inherit; text-align: center; border: 1px dashed var(--np-accent); border-radius: 4px; background: var(--np-bg); color: var(--np-ink); padding: .1rem .2rem; }
 .np-trace-in.ok { border-style: solid; border-color: var(--np-ok); }
 .np-trace-in.bad { border-style: solid; border-color: var(--np-error); }

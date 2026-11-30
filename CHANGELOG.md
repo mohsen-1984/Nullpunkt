@@ -6,6 +6,40 @@ version may change the data format. Dates are those of the release tags. The sin
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-11-30
+
+Chapter 5 — Loops: programs that repeat, read any amount of input, ask again after bad input, and play a first game.
+
+### Course
+
+- **Chapter 5 — Loops** (lessons 15–19, in English, German and Persian): `while`, reading until the input ends;
+  `for`, and the scope of its counter; `do … while`, `break`, `continue`, asking again after bad input, and a
+  number-guessing game with `rand`; nested loops; trace tables and off-by-one errors. A review unit at the end of
+  the chapter, with *On your PC*: ending the input with Ctrl+D (Ctrl+Z on Windows) and stopping an endless loop with
+  Ctrl+C.
+- Thirteen new mistakes: an endless loop (`R-02`), `while` checked only at the top (`M-12`), commas in the head of
+  `for` (`E-16`), the `for` counter after the loop (`E-17`), `;` after `for (…)` (`W-09`), `;` missing after
+  `do … while` (`E-18`), `continue` jumping over the step (`R-03`), one counter for two nested loops (`L-05`),
+  `break` leaving only one loop (`M-13`), `<=` and `<` swapped (`L-06`), a separator after the last thing
+  (`L-07`), a loop that outgrows `int` (`U-07`), and the third security mistake: asking again without throwing the
+  bad input away (`S-03`). Nine new terms.
+- German: loops are *Schleifen* in the lesson titles too, as the glossary says.
+
+### Site
+
+- Trace tables mark the line of the current step in the code above them.
+- Search loads one prebuilt file per language instead of every lesson.
+- Code editors are made when they first come near the screen; until then the code is shown highlighted. Long lessons
+  open faster.
+- A program that never ends is stopped after 5 seconds when results are recorded too, and the page says so.
+
+### Tools
+
+- `lib/Trace.js` follows block scope: a variable declared in a block or in the head of a `for` shows a dash once
+  its block has closed.
+- `tools/gen-expect.js` runs XCC in a worker thread with the 5 s limit (`tools/xcc-worker.js`) and writes the search
+  documents; a new code intent `random` for programs whose result differs on every run.
+
 ## [0.4.1] — 2026-11-29
 
 A fix for phones: some lessons were wider than the screen.

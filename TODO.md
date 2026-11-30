@@ -3,15 +3,12 @@
 Open work and backlog only — what is done lives in the code, the rule documents (`docs/rules/`) and the release notes
 (`CHANGELOG.md`). Rounds are listed in the order planned; the target of 1.0 is the whole C course.
 
-## Next — 0.5: chapter 5
+## Next — 0.6: chapter 6
 
-- [ ] Chapter 5 — Loops (lessons 15–19) and its review unit `C05.REV`; ask the question
-      again until the input is good (promised in lessons 12–14).
-- [ ] Trace tables: highlight the line of the current step in the code beside the table; loops already work, as long
-      as each statement keeps to its own line (`lib/Trace.js`).
-- [ ] A prebuilt search index, so the first search does not load every lesson; CodeMirror only when an editor first
-      scrolls into view.
-- [ ] Persian pages: check the inline-code box (0.4) on a phone, and long code in narrow table cells.
+- [ ] Chapter 6 — Functions (lessons 20–23) and its review unit `C06.REV`; the call stack in the memory block, and
+      recursion in trace tables (`lib/Trace.js` follows `main` only today: a trace through a function call).
+- [ ] Persian pages: check the inline-code box (0.4) and the answer-key cards (0.4.1) on a real phone.
+- [ ] B.trace exercises: mark the line of the row being filled in, as the trace tables do since 0.5.
 
 ## Open from earlier rounds
 

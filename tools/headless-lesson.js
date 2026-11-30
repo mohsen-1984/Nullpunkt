@@ -38,7 +38,7 @@ const PROBE = `(async () => {
     ex.querySelector('.np-btn.primary').click();
     // an example may show a compile error on purpose (lesson 2): then the compiler's message must appear instead
     const exCode = ix.code[(L.unit.blocks.find(b => b.block === 'example').content.find(n => n.type === 'code') || {}).ref];
-    const exOk = !exCode || exCode.intent === 'ok';
+    const exOk = !exCode || exCode.intent === 'ok' || exCode.intent === 'random';
     const out = await wait(() => (exOk ? /exit code 0/ : /main[.]c[(][0-9]+[)]/).test(ex.querySelector('.np-out').textContent) && ex.querySelector('.np-out').textContent, 20000);
     (out ? rep.ok : rep.bad).push(exOk ? 'example runs' : 'example shows its compile error');
     }
