@@ -62,6 +62,13 @@
                     { fa: "بتوانی پیش‌بینی کنی یک جمع یا ضرب در حلقه کِی از `int` بیرون می‌زند.", de: "Du kannst vorhersagen, wann eine Summe oder ein Produkt in einer Schleife über `int` hinauswächst.", en: "You can predict when a sum or product in a loop outgrows `int`." },
                 ] },
         ],
-        review: { id: "C05.REV", status: "planned" },
+        review: { id: "C05.REV", status: "written", minutes: 30,
+            cando: [
+                { fa: "بتوانی برای هر کار میان `while`، `for` و `do … while` درست انتخاب کنی.", de: "Du kannst für jede Aufgabe richtig zwischen `while`, `for` und `do … while` wählen.", en: "You can choose correctly between `while`, `for` and `do … while` for any job." },
+                { fa: "بتوانی تعداد دورهای هر حلقه، تودرتو هم، را بی‌اجرا بگویی.", de: "Du kannst die Zahl der Runden jeder Schleife, auch verschachtelt, ohne Ausführen sagen.", en: "You can tell the number of rounds of any loop, nested ones included, without running it." },
+                { fa: "بتوانی هر تعداد ورودی را تا پایان بخوانی و پس از ورودی بد دوباره بپرسی.", de: "Du kannst beliebig viele Eingaben bis zum Ende lesen und nach schlechten Eingaben erneut fragen.", en: "You can read any amount of input to the end and ask again after bad input." },
+                { fa: "بتوانی روی کامپیوتر خودت ورودی را با Ctrl+D (یا Ctrl+Z) تمام کنی و حلقهٔ بی‌پایان را با Ctrl+C متوقف کنی.", de: "Du kannst auf deinem Rechner die Eingabe mit Strg+D (oder Strg+Z) beenden und eine Endlosschleife mit Strg+C anhalten.", en: "You can end the input with Ctrl+D (or Ctrl+Z) and stop an endless loop with Ctrl+C on your own computer." },
+                { fa: "بتوانی برنامه‌ای مثل آزمون عدد اول را از صفر بنویسی.", de: "Du kannst ein Programm wie einen Primzahltest von null an schreiben.", en: "You can write a program such as a prime test from zero." },
+            ] },
     };
 })(typeof window !== "undefined" ? window : globalThis);

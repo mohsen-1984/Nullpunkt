@@ -268,6 +268,16 @@
   "C.L19.X05.01",
   "C.L19.X06.01",
   "C.L19.X06.02"
+ ],
+ "C05.REV": [
+  "C05.REV.X01.01",
+  "C05.REV.X01.02",
+  "C05.REV.X01.03",
+  "C05.REV.X02.01",
+  "C05.REV.X03.01",
+  "C05.REV.X04.01",
+  "C05.REV.X05.01",
+  "C05.REV.X05.02"
  ]
 };
 })(typeof window !== 'undefined' ? window : globalThis);
