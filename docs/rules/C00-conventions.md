@@ -64,10 +64,10 @@
 
 | Id | فارسی — English | Deutsch |
 |---|---|---|
-| `C.L15` | حلقهٔ while — The while Loop | Die while-Loop |
-| `C.L16` | حلقهٔ for — The for Loop | Die for-Loop |
+| `C.L15` | حلقهٔ while — The while Loop | Die while-Schleife |
+| `C.L16` | حلقهٔ for — The for Loop | Die for-Schleife |
 | `C.L17` | do-while، break و continue — do-while, break, continue | do-while, break und continue |
-| `C.L18` | حلقهٔ تودرتو — Nested Loops | Verschachtelte Loops |
+| `C.L18` | حلقهٔ تودرتو — Nested Loops | Verschachtelte Schleifen |
 | `C.L19` | ردیابی و خطای یکی‌کم‌یکی‌زیاد — Tracing & Off-by-One | Tracing und Off-by-One |
 
 ### فصل 6: تابع — Functions — Funktionen

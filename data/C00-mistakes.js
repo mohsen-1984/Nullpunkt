@@ -653,6 +653,76 @@
                     en: '`switch` only asks "equal to this constant?". A `case` label must be a number the compiler knows before running, so variables and comparisons have no place there; gcc says `case label does not reduce to an integer constant`. For ranges and "more than", write `if`.',
                 },
             },
+            {
+                id: 'R-02', dim: 'R', src: 'SRC.developmental',
+                title: {
+                    fa: 'حلقه‌ای که چیزی را که شرطش می‌سنجد عوض نمی‌کند',
+                    de: 'Eine Schleife, die nicht ändert, was ihre Bedingung prüft',
+                    en: 'A loop that never changes what its condition tests',
+                },
+                wrong: 'C.L15.K04', right: 'C.L15.K05',
+                why: {
+                    fa: 'شرط `n > 0` را می‌سنجد، ولی هیچ خطی در بدنه `n` را عوض نمی‌کند؛ پس شرط برای همیشه درست می‌ماند. compiler چیزی نمی‌گوید، چون این از نظر زبان یک برنامهٔ درست است. برنامه هیچ‌وقت تمام نمی‌شود: در این صفحه پس از 5 ثانیه متوقف می‌شود، و روی کامپیوتر خودت با Ctrl+C. برای هر حلقه بپرس: کدام خط بدنه مرا به پایان نزدیک‌تر می‌کند؟',
+                    de: 'Die Bedingung prüft `n > 0`, aber keine Zeile im Rumpf ändert `n`; die Bedingung bleibt also für immer wahr. Der Compiler sagt nichts, denn für die Sprache ist das ein richtiges Programm. Das Programm endet nie: Auf dieser Seite wird es nach 5 Sekunden gestoppt, auf deinem Rechner mit Strg+C. Frag bei jeder Schleife: Welche Zeile im Rumpf bringt mich dem Ende näher?',
+                    en: 'The condition tests `n > 0`, but no line in the body changes `n`; so the condition stays true for ever. The compiler says nothing, because to the language this is a correct program. The program never finishes: on this page it is stopped after 5 seconds, on your own computer with Ctrl+C. For every loop, ask: which line in the body brings me closer to the end?',
+                },
+            },
+            {
+                id: 'M-12', dim: 'M', src: 'SRC.language', contrast: 'CT.false',
+                title: {
+                    fa: 'فکر کنی `while` شرطش را همیشه، حتی وسط بدنه، می‌پاید',
+                    de: 'Glauben, dass `while` seine Bedingung ständig überwacht, auch mitten im Rumpf',
+                    en: 'Thinking `while` watches its condition all the time, even in the middle of the body',
+                },
+                wrong: 'C.L15.K06', right: 'C.L15.K07',
+                why: {
+                    fa: '«while» در انگلیسی یعنی «در همان حال که»، و حس می‌شود حلقه در لحظه‌ای که شرط نادرست شد می‌ایستد. ولی `while` شرط را فقط در بالای حلقه، پیش از هر دور، می‌سنجد؛ دوری که شروع شده تا آخر اجرا می‌شود. پس `balance` به `-2` می‌رسد. شرطی بنویس که پیش از کار بپرسد آیا کار مجاز است: `balance >= 4`.',
+                    de: '„while“ heißt im Englischen „während“, und es fühlt sich an, als hielte die Schleife in dem Moment an, in dem die Bedingung falsch wird. Aber `while` prüft die Bedingung nur oben, vor jeder Runde; eine begonnene Runde läuft bis zum Ende. Deshalb erreicht `balance` den Wert `-2`. Schreib eine Bedingung, die vor der Arbeit fragt, ob sie erlaubt ist: `balance >= 4`.',
+                    en: '"While" in English means "during the time that", and it feels as if the loop stops the moment the condition becomes false. But `while` tests the condition only at the top, before each round; a round that has begun runs to its end. That is why `balance` reaches `-2`. Write a condition that asks before the work whether the work is allowed: `balance >= 4`.',
+                },
+            },
+            {
+                id: 'E-16', dim: 'E', src: 'SRC.developmental',
+                title: {
+                    fa: 'ویرگول به‌جای `;` در سرِ `for`',
+                    de: 'Kommas statt `;` im Kopf von `for`',
+                    en: 'Commas instead of `;` in the head of `for`',
+                },
+                wrong: 'C.L16.K12', right: 'C.L16.K13',
+                why: {
+                    fa: 'سه بخش سرِ `for` سه کار جدا هستند و با `;` جدا می‌شوند، مثل سه statement. ویرگول در C معنای دیگری دارد: `int i = 0, j = 1` دو متغیر اعلان می‌کند. پس compiler پس از `int i = 0,` منتظر متغیر دوم است و `i < 3` را نمی‌فهمد.',
+                    de: 'Die drei Teile im Kopf von `for` sind drei getrennte Aufgaben und werden mit `;` getrennt, wie drei Statements. Das Komma hat in C eine andere Bedeutung: `int i = 0, j = 1` deklariert zwei Variablen. Nach `int i = 0,` erwartet der Compiler also eine zweite Variable und versteht `i < 3` nicht.',
+                    en: 'The three parts of the head of `for` are three separate jobs and are separated by `;`, like three statements. The comma means something else in C: `int i = 0, j = 1` declares two variables. So after `int i = 0,` the compiler expects a second variable and does not understand `i < 3`.',
+                },
+            },
+            {
+                id: 'E-17', dim: 'E', src: 'SRC.prior', contrast: 'CT.false',
+                title: {
+                    fa: 'به کار بردن شمارندهٔ `for` پس از حلقه',
+                    de: 'Den Zähler von `for` nach der Schleife benutzen',
+                    en: 'Using the `for` counter after the loop',
+                },
+                wrong: 'C.L16.K08', right: 'C.L16.K09',
+                why: {
+                    fa: 'در Python متغیر حلقه پس از حلقه با آخرین مقدارش باقی می‌ماند. در C، متغیری که در سرِ `for` اعلان شده فقط درون حلقه وجود دارد؛ پس از `}` آن نام دیگر معنا ندارد و gcc می‌گوید `\'i\' undeclared`. مقداری را که بعداً لازم داری در متغیری بیرون از حلقه نگه دار.',
+                    de: 'In Python bleibt die Schleifenvariable nach der Schleife mit ihrem letzten Wert erhalten. In C gibt es eine im Kopf von `for` deklarierte Variable nur in der Schleife; nach der `}` bedeutet der Name nichts mehr, und gcc sagt `\'i\' undeclared`. Halte einen Wert, den du später brauchst, in einer Variablen außerhalb der Schleife.',
+                    en: 'In Python, the loop variable stays after the loop with its last value. In C, a variable declared in the head of `for` exists only inside the loop; after the `}` the name means nothing, and gcc says `\'i\' undeclared`. Keep a value you need later in a variable outside the loop.',
+                },
+            },
+            {
+                id: 'W-09', dim: 'W', src: 'SRC.developmental',
+                title: {
+                    fa: '`;` پس از `for (…)`',
+                    de: '`;` nach `for (…)`',
+                    en: '`;` after `for (…)`',
+                },
+                wrong: 'C.L16.K10', right: 'C.L16.K11',
+                why: {
+                    fa: 'همان دام `if` در [[lesson:C.L12]]: `;` تنها یک statement خالی است و بدنهٔ حلقه می‌شود. حلقه پنج بار «هیچ» کار می‌کند و بلوک بعدی یک‌بار اجرا می‌شود. gcc فقط به‌خاطر تورفتگی هشدار می‌دهد: `this \'for\' clause does not guard...`. اگر بلوک هم‌تراز نوشته شود، هیچ هشداری نمی‌آید.',
+                    de: 'Dieselbe Falle wie bei `if` in [[lesson:C.L12]]: Ein einzelnes `;` ist ein leeres Statement und wird zum Rumpf der Schleife. Die Schleife tut fünfmal „nichts“, und der Block danach läuft einmal. gcc warnt nur wegen der Einrückung: `this \'for\' clause does not guard...`. Ist der Block gleich eingerückt, kommt keine Warnung.',
+                    en: 'The same trap as with `if` in [[lesson:C.L12]]: a lone `;` is an empty statement and becomes the loop\'s body. The loop does "nothing" five times, and the block after it runs once. gcc only warns because of the indentation: `this \'for\' clause does not guard...`. If the block is indented level with it, no warning comes.',
+                },
+            },
         ],
     };
 })(typeof window !== 'undefined' ? window : globalThis);

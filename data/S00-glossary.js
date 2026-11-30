@@ -458,6 +458,42 @@
                     en: 'When a `case` does not end with `break`, execution carries on into the next `case`.',
                 },
             },
+            {
+                id: 'T.loop', en: 'loop', use: { fa: 'حلقه', de: 'Schleife' },
+                gloss: { fa: 'loop', de: 'loop' }, deArticle: 'die', series: ['C'],
+                def: {
+                    fa: 'چند خط که تا وقتی یک شرط درست است دوباره و دوباره اجرا می‌شوند: `while`، `for` و `do … while`.',
+                    de: 'Einige Zeilen, die immer wieder ausgeführt werden, solange eine Bedingung wahr ist: `while`, `for` und `do … while`.',
+                    en: 'Some lines that run again and again while a condition is true: `while`, `for` and `do … while`.',
+                },
+            },
+            {
+                id: 'T.iteration', en: 'iteration', use: { fa: 'دور', de: 'Durchlauf' },
+                gloss: { fa: 'iteration', de: 'iteration' }, deArticle: 'der', series: ['C'],
+                def: {
+                    fa: 'یک‌بار اجرای بدنهٔ حلقه، از `{` تا `}`.',
+                    de: 'Ein einmaliges Ausführen des Schleifenrumpfs, von `{` bis `}`.',
+                    en: 'One run of a loop\'s body, from `{` to `}`.',
+                },
+            },
+            {
+                id: 'T.infinite-loop', en: 'endless loop', use: { fa: 'حلقهٔ بی‌پایان', de: 'Endlosschleife' },
+                gloss: { fa: 'infinite loop', de: 'infinite loop' }, deArticle: 'die', series: ['C'],
+                def: {
+                    fa: 'حلقه‌ای که شرطش هرگز نادرست نمی‌شود؛ برنامه هیچ‌وقت تمام نمی‌شود، مگر آن را متوقف کنی (Ctrl+C).',
+                    de: 'Eine Schleife, deren Bedingung nie falsch wird; das Programm endet nie, außer man stoppt es (Strg+C).',
+                    en: 'A loop whose condition never becomes false; the program never finishes unless you stop it (Ctrl+C).',
+                },
+            },
+            {
+                id: 'T.scope', en: 'scope', use: { fa: 'حوزهٔ دید', de: 'Gültigkeitsbereich' },
+                gloss: { fa: 'scope', de: 'scope' }, deArticle: 'der', series: ['C'],
+                def: {
+                    fa: 'بخشی از برنامه که یک نام در آن وجود دارد: متغیری که در یک بلوک یا در سرِ `for` اعلان شده، فقط تا `}` همان بلوک.',
+                    de: 'Der Teil des Programms, in dem es einen Namen gibt: Eine in einem Block oder im Kopf von `for` deklarierte Variable gibt es nur bis zur `}` dieses Blocks.',
+                    en: 'The part of the program in which a name exists: a variable declared in a block or in the head of `for` exists only up to that block\'s `}`.',
+                },
+            },
         ],
     };
 })(typeof window !== 'undefined' ? window : globalThis);

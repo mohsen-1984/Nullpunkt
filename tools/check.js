@@ -385,7 +385,11 @@ usedIcons.forEach(n => { if (!icons[n]) err(rule('S.AST.01'), n, 'icon not in ve
         if (!e) { err('S.CH.05', key, 'no generated trace — run node tools/gen-expect.js'); return; }
         if (e.hash !== hash([code.source, t.vars, code.stdin || '', tag])) { err('S.CH.05', key, 'generated trace is stale — run node tools/gen-expect.js'); return; }
         if (e.error) { err('S.CH.05', key, 'trace: ' + e.error); return; }
-        const declared = new Set(); code.source.split('\n').forEach(l => Trace.declsOf(l).forEach(d => declared.add(d.name)));
+        // declared on a line of its own, or in the head of a for (lib/Trace.js follows both)
+        const declared = new Set(); code.source.split('\n').forEach(l => {
+            const fh = l.match(/^\s*for\s*\(\s*([^;]*?)\s*;/);
+            Trace.declsOf(fh ? fh[1] + ';' : l).forEach(d => declared.add(d.name));
+        });
         t.vars.forEach(v => { if (!declared.has(v)) err('S.CH.05', key, 'traced variable ' + v + ' is not declared in main'); });
         if (!e.rows.length) err('S.CH.05', key, 'trace has no rows');
     });
