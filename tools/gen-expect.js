@@ -115,7 +115,7 @@ const program = (source, rec) => ({ source, stdin: rec.stdin || '', args: rec.ar
     for (const code of N.index.codeList) {
         const input = program(code.source, code);
         // code with undefined behavior (or a warning about it) is compiled but not run: its output is not reproducible
-        const run = Object.assign({ noRun: code.intent === 'ub' || code.intent === 'warning', asm: !!code.asm }, input);
+        const run = Object.assign({ noRun: code.intent === 'ub' || code.intent === 'warning' || code.intent === 'random', asm: !!code.asm }, input);
         out.code[code.id] = { hash: hash([input, tag]), gcc: runGcc(run), xcc: await runXcc(run) };
     }
 

@@ -152,6 +152,11 @@ ix.codeList.forEach(c => {
         if (!e.gcc.compiled || (!e.gcc.trap && e.gcc.exitCode === 0)) err('S.CH.05', c.id, 'intent runtime-error, but it runs without error');
     } else if (c.intent === 'platform') {
         if (sameOut) warn('S.STD.02', c.id, 'intent platform, but gcc and XCC give the same result');
+    } else if (c.intent === 'random') {
+        // a different result on every run (rand seeded from the clock): compiled by both, warning-free, never recorded
+        if (!e.gcc.compiled || e.gcc.diagnostics.length) err('S.CH.05', c.id, 'intent random, but gcc ' + (e.gcc.compiled ? 'warns: ' + e.gcc.diagnostics[0].message : 'does not compile it'));
+        else if (!e.xcc.compiled) err('S.CH.05', c.id, 'intent random, but XCC does not compile it');
+        if (codeMode[c.id] === 'predict') err('S.CH.05', c.id, 'intent random cannot be predicted');
     } else if (c.intent !== 'ub') err('S.CH.05', c.id, 'unknown intent ' + c.intent);
     if (c.asm && !(e.gcc && e.gcc.asm)) err('C.ORI.01', c.id, 'asm: true, but no generated assembly — run node tools/gen-expect.js');
     if (codeMode[c.id] === 'predict' && c.source.split('\n').filter(Boolean).length > 12) err(rule('C.PRD.01'), c.id, 'predict code longer than 12 lines');

@@ -494,6 +494,24 @@
                     en: 'The part of the program in which a name exists: a variable declared in a block or in the head of `for` exists only up to that block\'s `}`.',
                 },
             },
+            {
+                id: 'T.pseudo-random', en: 'pseudo-random number', use: { fa: 'عدد شبه‌تصادفی', de: 'Pseudozufallszahl' },
+                gloss: { fa: 'pseudo-random number', de: 'pseudo-random number' }, deArticle: 'die', series: ['C'],
+                def: {
+                    fa: 'عددی که تصادفی به نظر می‌رسد ولی با یک فرمول از عدد قبلی ساخته می‌شود؛ `rand()` چنین عددهایی می‌دهد.',
+                    de: 'Eine Zahl, die zufällig aussieht, aber mit einer Formel aus der vorigen berechnet wird; `rand()` liefert solche Zahlen.',
+                    en: 'A number that looks random but is worked out from the previous one by a formula; `rand()` gives such numbers.',
+                },
+            },
+            {
+                id: 'T.seed', en: 'seed', use: { fa: 'seed', de: 'Seed' },
+                gloss: { fa: 'بذر', de: 'Startwert' }, deArticle: 'der', series: ['C'],
+                def: {
+                    fa: 'عدد آغازین رشتهٔ عددهای شبه‌تصادفی، که با `srand` کاشته می‌شود؛ seed یکسان، رشتهٔ یکسان می‌دهد.',
+                    de: 'Die Startzahl einer Folge von Pseudozufallszahlen, gesetzt mit `srand`; derselbe Seed ergibt dieselbe Folge.',
+                    en: 'The starting number of a sequence of pseudo-random numbers, planted with `srand`; the same seed gives the same sequence.',
+                },
+            },
         ],
     };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -177,7 +177,7 @@
 | `id` | `C.L12.K03` |
 | `title?` | t3 |
 | `source` | رشته — کد کامل، با قاعده‌های `S.STY` |
-| `intent` | `ok` · `compile-error` · `warning` · `runtime-error` · `ub` · `platform` |
+| `intent` | `ok` · `compile-error` · `warning` · `runtime-error` · `ub` · `platform` · `random` (هر اجرا نتیجهٔ دیگری دارد، مثل `rand` با seed از ساعت: هر دو compiler بی warning می‌سازند، ولی نتیجه ثبت نمی‌شود و فراگیر خودش اجرا می‌کند) |
 | `stdin?` | رشته — ورودی برنامه؛ صفحه آن را زیر کد نشان می‌دهد و جعبهٔ ورودی را با آن پر می‌کند |
 | `args?` | [string] |
 | `files?` | `{ "name.txt": "…" }` — فایل‌های اولیهٔ دایرکتوری کار |

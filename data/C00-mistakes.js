@@ -723,6 +723,48 @@
                     en: 'The same trap as with `if` in [[lesson:C.L12]]: a lone `;` is an empty statement and becomes the loop\'s body. The loop does "nothing" five times, and the block after it runs once. gcc only warns because of the indentation: `this \'for\' clause does not guard...`. If the block is indented level with it, no warning comes.',
                 },
             },
+            {
+                id: 'E-18', dim: 'E', src: 'SRC.developmental',
+                title: {
+                    fa: '`;` جاافتاده پس از `while (…)` در `do … while`',
+                    de: 'Fehlendes `;` nach `while (…)` in `do … while`',
+                    en: 'Missing `;` after `while (…)` in `do … while`',
+                },
+                wrong: 'C.L17.K06', right: 'C.L17.K07',
+                why: {
+                    fa: 'دست یاد گرفته که پس از `while (…)` هیچ `;` نگذارد، چون در `while` معمولی بدنه پس از آن می‌آید. در `do … while` بدنه پیش از آن آمده، و `while (…)` پایان statement است؛ پس `;` لازم است. gcc خطا را در خط بعد گزارش می‌کند: `expected \';\' before \'printf\'`.',
+                    de: 'Die Hand hat gelernt, nach `while (…)` kein `;` zu setzen, weil beim gewöhnlichen `while` der Rumpf danach kommt. Bei `do … while` kam der Rumpf schon davor, und `while (…)` beendet das Statement; also ist das `;` nötig. gcc meldet den Fehler bei der nächsten Zeile: `expected \';\' before \'printf\'`.',
+                    en: 'The hand has learned to put no `;` after `while (…)`, because in an ordinary `while` the body comes next. In `do … while` the body came before, and `while (…)` ends the statement; so the `;` is needed. gcc reports the error at the next line: `expected \';\' before \'printf\'`.',
+                },
+            },
+            {
+                id: 'R-03', dim: 'R', src: 'SRC.developmental',
+                title: {
+                    fa: '`continue` در `while` که از روی گام حلقه می‌پرد',
+                    de: '`continue` in `while`, das über den Schritt der Schleife springt',
+                    en: '`continue` in a `while` that jumps over the loop\'s step',
+                },
+                wrong: 'C.L17.K08', right: 'C.L17.K09',
+                why: {
+                    fa: '`continue` بقیهٔ دور را رها می‌کند، و در `while` گام حلقه (`day++`) هم جزو همین بقیه است. پس `day` در 2 گیر می‌کند و حلقه هرگز تمام نمی‌شود. در `for` گام بخشی از سر است و `continue` آن را اجرا می‌کند. در `while`، گام را پیش از هر `continue` بگذار، یا `for` بنویس.',
+                    de: '`continue` lässt den Rest der Runde aus, und bei `while` gehört der Schritt der Schleife (`day++`) zu diesem Rest. `day` bleibt also bei 2 hängen, und die Schleife endet nie. Bei `for` ist der Schritt Teil des Kopfes, und `continue` führt ihn aus. Setz bei `while` den Schritt vor jedes `continue`, oder schreib `for`.',
+                    en: '`continue` skips the rest of the round, and in a `while` the loop\'s step (`day++`) is part of that rest. So `day` gets stuck at 2 and the loop never ends. In `for` the step is part of the head, and `continue` runs it. In a `while`, put the step before any `continue`, or write `for`.',
+                },
+            },
+            {
+                id: 'S-03', dim: 'S', src: 'SRC.developmental',
+                title: {
+                    fa: 'دوباره پرسیدن پس از ورودی بد، بی دور انداختن آن',
+                    de: 'Nach schlechter Eingabe erneut fragen, ohne sie wegzuwerfen',
+                    en: 'Asking again after bad input without throwing it away',
+                },
+                wrong: 'C.L17.K05', right: 'C.L17.K04',
+                why: {
+                    fa: 'وقتی `scanf` نمی‌تواند `five` را عدد بخواند، آن را در buffer باقی می‌گذارد. دور بعد همان `five` را می‌بیند، دوباره صفر می‌دهد، و این تا ابد ادامه دارد: یک ورودی بد کل برنامه را از کار می‌اندازد. در یک server، این یعنی هر کسی می‌تواند با یک خط سرویس را متوقف کند. بقیهٔ خط بد را با `getchar` تا `\'\\n\'` بخوان و دور بینداز، و با `EOF` تمام کن.',
+                    de: 'Wenn `scanf` `five` nicht als Zahl lesen kann, lässt es das im Buffer liegen. Die nächste Runde sieht dasselbe `five`, gibt wieder 0 zurück, und das geht ewig so weiter: Eine schlechte Eingabe legt das ganze Programm lahm. Auf einem Server heißt das, jeder kann den Dienst mit einer Zeile anhalten. Lies den Rest der schlechten Zeile mit `getchar` bis `\'\\n\'` und wirf ihn weg, und beende bei `EOF`.',
+                    en: 'When `scanf` cannot read `five` as a number, it leaves it in the buffer. The next round sees the same `five`, returns 0 again, and this goes on for ever: one bad input brings the whole program to a stop. On a server, that means anyone can halt the service with one line. Read the rest of the bad line with `getchar` up to `\'\\n\'` and throw it away, and finish on `EOF`.',
+                },
+            },
         ],
     };
 })(typeof window !== 'undefined' ? window : globalThis);
