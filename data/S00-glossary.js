@@ -512,6 +512,33 @@
                     en: 'The starting number of a sequence of pseudo-random numbers, planted with `srand`; the same seed gives the same sequence.',
                 },
             },
+            {
+                id: 'T.nested-loop', en: 'nested loop', use: { fa: 'حلقهٔ تودرتو', de: 'verschachtelte Schleife' },
+                gloss: { fa: 'nested loop', de: 'nested loop' }, deArticle: 'die', series: ['C'],
+                def: {
+                    fa: 'حلقه‌ای درون بدنهٔ حلقه‌ای دیگر؛ حلقهٔ درونی برای هر دور بیرونی کامل اجرا می‌شود.',
+                    de: 'Eine Schleife im Rumpf einer anderen; die innere Schleife läuft für jede äußere Runde ganz durch.',
+                    en: 'A loop inside the body of another loop; the inner loop runs all the way for every outer round.',
+                },
+            },
+            {
+                id: 'T.trace-table', en: 'trace table', use: { fa: 'جدول ردیابی', de: 'Trace Table' },
+                gloss: { fa: 'trace table', de: 'Ablauftabelle' }, deArticle: 'die', series: ['C'],
+                def: {
+                    fa: 'جدولی که پس از اجرای هر خط، مقدار هر متغیر را نشان می‌دهد؛ برای دنبال کردن برنامه روی کاغذ.',
+                    de: 'Eine Tabelle, die nach jeder ausgeführten Zeile den Wert jeder Variablen zeigt; um ein Programm auf Papier zu verfolgen.',
+                    en: 'A table that shows the value of each variable after each line runs; for following a program on paper.',
+                },
+            },
+            {
+                id: 'T.off-by-one', en: 'off-by-one error', use: { fa: 'خطای یکی‌کم‌یکی‌زیاد', de: 'Off-by-One-Fehler' },
+                gloss: { fa: 'off-by-one error', de: 'off-by-one error' }, deArticle: 'der', series: ['C'],
+                def: {
+                    fa: 'حلقه‌ای که یک بار کمتر یا بیشتر از آنچه باید اجرا می‌شود؛ معمولاً `<=` به‌جای `<` یا شروع از 1 به‌جای 0.',
+                    de: 'Eine Schleife, die einmal zu wenig oder zu oft läuft; meist `<=` statt `<` oder ein Start bei 1 statt bei 0.',
+                    en: 'A loop that runs one time too few or too many; usually `<=` instead of `<`, or a start at 1 instead of 0.',
+                },
+            },
         ],
     };
 })(typeof window !== 'undefined' ? window : globalThis);
